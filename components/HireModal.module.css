@@ -1,0 +1,427 @@
+/* ===== Overlay ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: overlayIn 0.25s ease forwards;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== Modal shell ===== */
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 24px;
+  border: 1px solid rgba(233, 97, 154, 0.2);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.12),
+    0 30px 60px rgba(233, 97, 154, 0.12);
+  overflow-y: auto;
+  overflow-x: hidden;
+  animation: modalIn 0.35s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+
+  /* Smooth scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(233, 97, 154, 0.3) transparent;
+}
+
+.modal::-webkit-scrollbar { width: 4px; }
+.modal::-webkit-scrollbar-thumb { background: rgba(233, 97, 154, 0.3); border-radius: 4px; }
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ===== Close button ===== */
+.closeBtn {
+  position: sticky;
+  top: 0;
+  float: right;
+  margin: 1rem 1rem 0 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #475569;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.closeBtn:hover { background: rgba(233, 97, 154, 0.12); color: var(--accent-pink); border-color: rgba(233, 97, 154, 0.3); }
+
+/* ===== Form ===== */
+.form { padding: 0 1.75rem 2rem; }
+
+.header { text-align: center; margin-bottom: 1.75rem; padding-top: 0.5rem; }
+
+.headerEmoji { font-size: 2rem; display: block; margin-bottom: 0.5rem; animation: wave 2s ease-in-out infinite; transform-origin: 70% 70%; display: inline-block; }
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(14deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+.title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.6rem;
+  line-height: 1.25;
+}
+
+.accent {
+  background: linear-gradient(135deg, #e9619a, #4a9fc8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  color: #64748b;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ===== Sections ===== */
+.section { margin-bottom: 1.5rem; }
+
+.label {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 0.65rem;
+}
+
+/* ===== Project Type Pills ===== */
+.pillGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #475569;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.pill:hover { border-color: rgba(233, 97, 154, 0.4); color: #1e293b; background: rgba(233, 97, 154, 0.04); }
+
+.pillActive {
+  border-color: #e9619a !important;
+  background: rgba(233, 97, 154, 0.08) !important;
+  color: #e9619a !important;
+  font-weight: 600;
+}
+
+.pillIcon { font-size: 1rem; flex-shrink: 0; }
+
+/* ===== Engagement Select Cards ===== */
+.selectGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.selectCard {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.selectCard:hover { border-color: rgba(74, 159, 200, 0.5); color: #1e293b; }
+
+.selectCardActive {
+  border-color: #4a9fc8 !important;
+  background: rgba(74, 159, 200, 0.08) !important;
+  color: #4a9fc8 !important;
+  font-weight: 600;
+}
+
+.radioDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.radioDotFilled { border-color: #4a9fc8; background: #4a9fc8; }
+.radioDotFilled::after { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+
+.selectLabel { flex: 1; }
+
+/* ===== Textarea ===== */
+.textarea {
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease;
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+.textarea::placeholder { color: #94a3b8; }
+.textarea:focus { border-color: #e9619a; background: #fff; box-shadow: 0 0 0 3px rgba(233, 97, 154, 0.1); }
+
+/* ===== Submit button ===== */
+.submitBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #e9619a, #4a9fc8);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.9rem 1.5rem;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(233, 97, 154, 0.3);
+  letter-spacing: 0.01em;
+  margin-top: 0.5rem;
+}
+
+.submitBtn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(233, 97, 154, 0.45); }
+.submitBtn:disabled { opacity: 0.75; cursor: not-allowed; }
+
+.spinnerRow { display: flex; align-items: center; gap: 0.6rem; }
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== Success State ===== */
+.successState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 2rem 2.5rem;
+}
+
+.successIcon { font-size: 3rem; animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; margin-bottom: 1rem; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.successTitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.75rem;
+}
+
+.successText {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  color: #64748b;
+  line-height: 1.75;
+  margin: 0 0 1.75rem;
+  max-width: 360px;
+}
+
+/* Gmail button — primary, most reliable */
+.gmailBtn {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, #ea4335, #e9619a);
+  color: #fff !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.85rem 1.5rem;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(234, 67, 53, 0.25);
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+  -webkit-text-decoration: none;
+}
+
+.gmailBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(234, 67, 53, 0.4);
+  color: #fff !important;
+  text-decoration: none;
+}
+
+/* mailto button — secondary, for desktop email clients */
+.mailtoBtn {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: rgba(74, 159, 200, 0.08);
+  color: #4a9fc8 !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(74, 159, 200, 0.35);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+  text-decoration: none;
+  -webkit-text-decoration: none;
+}
+
+.mailtoBtn:hover {
+  background: rgba(74, 159, 200, 0.15);
+  border-color: rgba(74, 159, 200, 0.6);
+  transform: translateY(-1px);
+  text-decoration: none;
+  color: #4a9fc8 !important;
+}
+
+/* Divider */
+.dividerRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 340px;
+  margin-bottom: 1rem;
+}
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+.dividerText {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+}
+
+/* Fallback copy text */
+.fallbackText {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin: 0 0 0.6rem;
+}
+
+.copyEmailBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.55rem 1.2rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-bottom: 1.5rem;
+}
+
+.copyEmailBtn:hover { background: rgba(74, 159, 200, 0.08); border-color: rgba(74, 159, 200, 0.4); color: #4a9fc8; }
+.copyEmailBtnDone { background: rgba(34, 197, 94, 0.08) !important; border-color: rgba(34, 197, 94, 0.4) !important; color: #16a34a !important; }
+
+/* Ghost dismiss button */
+.doneBtnGhost {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0;
+}
+
+.doneBtnGhost:hover { color: #475569; }
